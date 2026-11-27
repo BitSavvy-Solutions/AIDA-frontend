@@ -7,7 +7,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { usePkbSync } from '../contexts/PkbSyncContext';
 import {
     FiLogOut, FiLogIn, FiPlus, FiLoader, FiStar, FiMenu, FiX, FiUser, FiHome,
-    FiSun, FiMoon,
+    FiSun, FiMoon, FiCpu,
 } from 'react-icons/fi';
 import { HiSparkles } from 'react-icons/hi2';
 import creditService from '../services/creditService';
@@ -258,6 +258,19 @@ const Header = () => {
                                                             </Menu.Item>
                                                             <Menu.Item>
                                                                 {({ active }) => (
+                                                                    <Link
+                                                                        to="/models"
+                                                                        className={`${active
+                                                                                ? 'bg-gray-50 dark:bg-gray-700 text-aida-pink'
+                                                                                : 'text-gray-700 dark:text-gray-200'
+                                                                            } flex items-center px-4 py-2 text-sm transition-colors`}
+                                                                    >
+                                                                        <FiCpu className="mr-2" /> Models
+                                                                    </Link>
+                                                                )}
+                                                            </Menu.Item>
+                                                            <Menu.Item>
+                                                                {({ active }) => (
                                                                     <button
                                                                         onClick={handleLogout}
                                                                         className={`${active ? 'bg-gray-50 dark:bg-red-900/20 text-red-600 dark:text-red-400' : 'text-gray-700 dark:text-gray-200'} flex w-full items-center px-4 py-2 text-sm transition-colors`}
@@ -287,8 +300,7 @@ const Header = () => {
                                             to="/login"
                                             className="inline-flex items-center px-4 py-2 text-sm font-medium text-white bg-aida-pink rounded-lg hover:opacity-90 transition-opacity"
                                         >
-                                            <FiLogIn className="mr-2 h-4 w-4" />
-                                            Join Beta
+                                            <FiLogIn className="mr-2 h-4 w-4" /> Join Beta
                                         </Link>
                                     )}
                                 </div>
@@ -371,6 +383,13 @@ const Header = () => {
                                             className="flex items-center px-3 py-2 text-base font-medium text-gray-700 dark:text-gray-200 rounded-md hover:text-aida-pink hover:bg-gray-50 dark:hover:bg-gray-800/50"
                                         >
                                             <FiBook className="mr-3" /> PKB
+                                        </Disclosure.Button>
+                                        <Disclosure.Button
+                                            as={Link}
+                                            to="/models"
+                                            className="flex items-center px-3 py-2 text-base font-medium text-gray-700 dark:text-gray-200 rounded-md hover:text-aida-pink hover:bg-gray-50 dark:hover:bg-gray-800/50"
+                                        >
+                                            <FiCpu className="mr-3" /> Models
                                         </Disclosure.Button>
                                         <Disclosure.Button
                                             as="button"

@@ -18,6 +18,8 @@ import DrawPage from './pages/DrawPage';
 import AidaWidget from './components/AidaWidget';
 import Account from './pages/Account';
 import PkbPage from './pages/PkbPage';
+import ModelsExplorePage from './pages/ModelsExplorePage';
+import ModelDetailPage from './pages/ModelDetailPage';
 
 const AppContent = () => {
     const { isAuthenticated, authLoading } = useAuth();
@@ -37,6 +39,8 @@ const AppContent = () => {
                                     <Route path="/source" element={<SourcePage />} />
                                     <Route path="/account" element={<Account />} />
                                     <Route path="/pkb"    element={<PkbPage />} />
+                                    <Route path="/models" element={<ModelsExplorePage />} />
+                                    <Route path="/model/*" element={<ModelDetailPage />} />
                                     <Route path="*"       element={<Navigate to="/" replace />} />
                                 </Routes>
                             </main>

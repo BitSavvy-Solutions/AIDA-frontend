@@ -8,7 +8,7 @@ const config = {
         : 'https://aitutfunc.azurewebsites.net/api',
 
     FASTAPI_URL: isDevelopment
-        ? 'https://aida-agentbackend-prod.graydune-dda4d1ba.canadaeast.azurecontainerapps.io/api'
+        ? 'http://localhost:8080/api'
         : 'https://aida-agentbackend-prod.graydune-dda4d1ba.canadaeast.azurecontainerapps.io/api',    
 
     FRONTEND_URL: isDevelopment
