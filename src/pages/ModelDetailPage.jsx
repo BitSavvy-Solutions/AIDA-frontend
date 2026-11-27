@@ -74,8 +74,8 @@ const ProviderPriceChart = ({ providers }) => {
                             <div className="h-2.5 overflow-hidden rounded-full bg-aida-light">
                                 <div
                                     className={`h-full rounded-full transition-all ${isCheapest
-                                            ? 'bg-gradient-to-r from-aida-pink to-rose-400'
-                                            : 'bg-aida-text-muted/40'
+                                        ? 'bg-gradient-to-r from-aida-pink to-rose-400'
+                                        : 'bg-aida-text-muted/40'
                                         }`}
                                     style={{ width: `${pct}%` }}
                                 />
@@ -310,12 +310,24 @@ const ModelDetailPage = () => {
                     <h2 className="flex items-center gap-2 font-semibold text-aida-dark">
                         <FiServer className="h-4 w-4 text-aida-pink" /> Providers
                     </h2>
-                    <span className="text-xs text-aida-text-muted">Routed via OpenRouter</span>
-                </div>
+                    <p className="text-xs text-aida-text-muted">
+                        Routed via OpenRouter{' '}
+                        <a
+                            href={`https://openrouter.ai/${detail.id}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-aida-pink hover:underline font-medium"
+                        >
+                            (model page)
+                        </a>
+                        {' '}
+                    </p>                </div>
                 <div className="space-y-6 p-5">
                     {detail.providers?.length ? (
                         <>
                             <ProviderPriceChart providers={detail.providers} />
+                            {/* ADD THIS BLOCK */}
+
                             <div className="overflow-x-auto">
                                 <table className="w-full text-left text-sm">
                                     <thead>

@@ -1,6 +1,6 @@
 import userService from '../services/userService';
 import React, { useCallback, useState, useEffect, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import ChatQuickStart from '../components/ChatQuickStart';
 import {
@@ -333,8 +333,8 @@ const FeatureCarousel = () => {
                         onClick={() => goTo(i)}
                         aria-label={`Go to feature ${i + 1} of ${total}`}
                         className={`rounded-full transition-all duration-300 ${i === current
-                                ? `w-5 h-2 ${slide.dot}`
-                                : 'w-2 h-2 bg-aida-border hover:bg-aida-text-muted'
+                            ? `w-5 h-2 ${slide.dot}`
+                            : 'w-2 h-2 bg-aida-border hover:bg-aida-text-muted'
                             }`}
                     />
                 ))}
@@ -465,7 +465,7 @@ const HomePage = () => {
 
             {/* HERO */}
             <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-24 text-center">
-            
+
 
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-aida-pink/10 border border-aida-pink/20 text-aida-pink text-sm font-medium mb-8">
                     <HiSparkles className="w-4 h-4" />
@@ -478,8 +478,8 @@ const HomePage = () => {
                 </div>
 
                 <h1 className="text-5xl md:text-6xl font-bold text-aida-dark leading-tight tracking-tight">
-                    Multiple AI Models.{' '}
-                    <span className="text-aida-pink">Open Source Interface.</span>{' '}
+                    100s of <Link to="/models" className="text-aida-pink underline">AI models</Link>.{' '}
+                    <Link to="/source" className="text-aida-pink underline">Open Source</Link> Interface.{' '}
                     No Daily Limits.
                 </h1>
 
@@ -527,7 +527,7 @@ const HomePage = () => {
                     )}
                 </p>
 
-                
+
                 <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
 
                     <button
