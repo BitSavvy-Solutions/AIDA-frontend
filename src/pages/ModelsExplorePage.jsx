@@ -3,6 +3,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { FiAlertCircle, FiLoader, FiSearch, FiZap } from 'react-icons/fi';
 import modelService, { fmtPricePerM, fmtContext, categoryStyle } from '../services/modelService';
+import UseModelButton from '../components/UseModelButton';
 
 const CATEGORIES = [
     { value: 'all', label: 'All' },
@@ -26,30 +27,31 @@ const Badge = ({ children, className = '' }) => (
 );
 
 const ModelCard = ({ m }) => (
-    <Link
-        to={`/model/${m.id}`}
-        className="group flex flex-col rounded-2xl border border-aida-border bg-aida-card p-4 transition-all hover:-translate-y-0.5 hover:border-aida-pink/40 hover:shadow-lg"
-    >
-        <div className="flex items-start justify-between gap-2">
-            <h3 className="text-sm font-semibold text-aida-dark group-hover:text-aida-pink">{m.name}</h3>
-            <Badge className={categoryStyle(m.category)}>{m.category}</Badge>
-        </div>
-        <p className="mt-1 truncate text-xs text-aida-text-muted">{m.id}</p>
-        <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 pt-3 text-xs text-aida-text-muted">
-            <span>{fmtContext(m.context_length)} ctx</span>
-            <span>
-                <span className="text-aida-dark">{fmtPricePerM(m.pricing?.prompt)}</span> in
-                {' / '}
-                <span className="text-aida-dark">{fmtPricePerM(m.pricing?.completion)}</span> out
-            </span>
-            {m.intelligence_index != null && (
-                <span className="flex items-center gap-1 text-aida-pink">
-                    <FiZap className="h-3 w-3" /> {m.intelligence_index}
+    <div className="group flex flex-col rounded-2xl border border-aida-border bg-aida-card p-4 transition-all hover:-translate-y-0.5 hover:border-aida-pink/40 hover:shadow-lg">
+        <Link to={`/model/${m.id}`} className="flex flex-1 flex-col">
+            <div className="flex items-start justify-between gap-2">
+                <h3 className="text-sm font-semibold text-aida-dark group-hover:text-aida-pink">{m.name}</h3>
+                <Badge className={categoryStyle(m.category)}>{m.category}</Badge>
+            </div>
+            <p className="mt-1 truncate text-xs text-aida-text-muted">{m.id}</p>
+            <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 pt-3 text-xs text-aida-text-muted">
+                <span>{fmtContext(m.context_length)} ctx</span>
+                <span>
+                    <span className="text-aida-dark">{fmtPricePerM(m.pricing?.prompt)}</span> in
+                    {' / '}
+                    <span className="text-aida-dark">{fmtPricePerM(m.pricing?.completion)}</span> out
                 </span>
-            )}
-            {!m.available && <span className="ml-auto text-amber-500">sign in to use</span>}
+                {m.intelligence_index != null && (
+                    <span className="flex items-center gap-1 text-aida-pink">
+                        <FiZap className="h-3 w-3" /> {m.intelligence_index}
+                    </span>
+                )}
+            </div>
+        </Link>
+        <div className="mt-3 border-t border-aida-border pt-3">
+            <UseModelButton model={m} className="w-full" />
         </div>
-    </Link>
+    </div>
 );
 
 const ModelsExplorePage = () => {

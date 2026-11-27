@@ -36,6 +36,20 @@ export const CATEGORY_STYLES = {
 export const categoryStyle = (c) =>
     CATEGORY_STYLES[c] || 'bg-aida-pink/10 text-aida-pink border-aida-pink/30';
 
+// Convert a backend model object (catalog or detail shape) into the
+// widget's normalized model format so it can be handed to the chat
+// widget directly.
+export const toWidgetModel = (m) => ({
+    value: m.id,
+    label: m.name,
+    category: m.category,
+    modality: m.architecture?.modality || m.modality || 'text->text',
+    contextLength: m.context_length,
+    pricing: m.pricing,
+    description: m.description,
+    reasoning: m.reasoning || null,
+});
+
 const modelService = {
     getCatalog: async () => {
         const res = await fetch(`${BASE()}/models?full=true&cap=false`);

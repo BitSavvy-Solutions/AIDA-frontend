@@ -6,12 +6,13 @@ import {
     FiLayers, FiLoader, FiServer, FiZap,
 } from 'react-icons/fi';
 import modelService, { fmtPricePerM, fmtContext, categoryStyle } from '../services/modelService';
+import UseModelButton from '../components/UseModelButton';
 
 const fmtDate = (unix) =>
     unix
         ? new Date(unix * 1000).toLocaleDateString(undefined, {
-              year: 'numeric', month: 'short', day: 'numeric',
-          })
+            year: 'numeric', month: 'short', day: 'numeric',
+        })
         : null;
 
 const Badge = ({ children, className = '' }) => (
@@ -72,11 +73,10 @@ const ProviderPriceChart = ({ providers }) => {
                             </div>
                             <div className="h-2.5 overflow-hidden rounded-full bg-aida-light">
                                 <div
-                                    className={`h-full rounded-full transition-all ${
-                                        isCheapest
+                                    className={`h-full rounded-full transition-all ${isCheapest
                                             ? 'bg-gradient-to-r from-aida-pink to-rose-400'
                                             : 'bg-aida-text-muted/40'
-                                    }`}
+                                        }`}
                                     style={{ width: `${pct}%` }}
                                 />
                             </div>
@@ -206,7 +206,7 @@ const ModelDetailPage = () => {
 
         modelService.getRelated(modelId)
             .then((r) => { if (!cancelled) setRelated(r); })
-            .catch(() => {});
+            .catch(() => { });
 
         return () => { cancelled = true; };
     }, [modelId]);
@@ -261,6 +261,11 @@ const ModelDetailPage = () => {
                         <code className="text-xs text-aida-text-muted">{detail.id}</code>
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
+                        <UseModelButton
+                            model={detail}
+                            size="lg"
+                            label="Use this model"
+                        />
                         <Badge className={categoryStyle(detail.category)}>{detail.category}</Badge>
                         {detail.is_free && (
                             <Badge className="border-green-500/30 bg-green-500/10 text-green-500">Free</Badge>
@@ -277,12 +282,6 @@ const ModelDetailPage = () => {
                     <p className="mt-4 max-w-3xl text-sm leading-relaxed text-aida-text-muted">
                         {detail.description}
                     </p>
-                )}
-                {!detail.available && (
-                    <div className="mt-4 flex items-center gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-sm text-amber-600">
-                        <FiAlertCircle className="h-4 w-4" />
-                        {detail.reason || 'Sign in required to use this model.'}
-                    </div>
                 )}
             </div>
 
