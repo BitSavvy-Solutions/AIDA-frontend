@@ -1,6 +1,7 @@
 // src/components/AidaWidget.jsx
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { createPkbMemoryAdapter } from '../services/pkbMemoryAdapter';
 
@@ -8,6 +9,16 @@ const WIDGET_CONTAINER_ID = 'aida-global-widget-container';
 
 const AidaWidget = () => {
     const { user, isAuthenticated, authLoading, apiToken } = useAuth();
+    const navigate = useNavigate();
+
+    // Latest-ref pattern. The render effect below must not depend on the
+    // navigate function identity: react-router can recreate it across
+    // renders, and depending on it would re-run the effect (disposing and
+    // recreating the memory adapter) on every route change.
+    const navigateRef = useRef(navigate);
+    useEffect(() => {
+        navigateRef.current = navigate;
+    }, [navigate]);
 
     useEffect(() => {
         if (authLoading || typeof window.AidaWidget === 'undefined') {
@@ -47,6 +58,7 @@ const AidaWidget = () => {
                     user: widgetUser,
                     memoryAdapter,
                     historyUrl: '/pkb',
+                    navigate: (url) => navigateRef.current(url),
                     translations: {
                         transcribing: 'Transcribing...',
                         inputPlaceholder: 'Type a message to Aida...'
