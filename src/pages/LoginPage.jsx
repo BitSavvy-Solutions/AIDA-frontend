@@ -10,6 +10,8 @@ const LoginPage = () => {
     const [error, setError] = useState('');
     const { processLogin, isAuthenticated, authLoading } = useAuth();
     const navigate = useNavigate();
+    const ios = window.webkit?.messageHandlers?.aida;
+    const [signingIn, setSigningIn] = useState(false);
 
     useEffect(() => {
         if (!authLoading && isAuthenticated) {
@@ -32,6 +34,19 @@ const LoginPage = () => {
         } catch (err) {
             console.error("Google login process failed:", err);
             setError(err.message || 'Failed to process login. Please try again.');
+        }
+    };
+
+    const signInOnDevice = async () => {
+        setError('');
+        setSigningIn(true);
+        try {
+            const credential = await ios.postMessage({ action: 'signIn' });
+            if (credential) await handleCredentialResponse({ credential });
+        } catch {
+            setError('Google authentication failed. Please try again.');
+        } finally {
+            setSigningIn(false);
         }
     };
 
@@ -62,7 +77,18 @@ const LoginPage = () => {
                 )}
 
                 <div className="flex justify-center">
-                    <GoogleLogin
+                    {ios ? (
+                        window.aidaSignInAvailable ? (
+                            <button type="button" onClick={signInOnDevice} disabled={signingIn}
+                                className="rounded-lg border border-aida-border bg-white px-4 py-3 text-sm font-medium text-gray-800">
+                                {signingIn ? 'Signing in...' : 'Sign in with Google'}
+                            </button>
+                        ) : (
+                            <button type="button" onClick={() => navigate('/')} className="text-aida-pink">
+                                Sign-in unavailable. Continue as a guest
+                            </button>
+                        )
+                    ) : <GoogleLogin
                         onSuccess={handleCredentialResponse}
                         onError={() => setError('Google authentication failed. Please try again.')}
                         useOneTap={false}
@@ -71,7 +97,7 @@ const LoginPage = () => {
                         text="signin_with"
                         shape="rectangular"
                         width="368"
-                    />
+                    />}
                 </div>
             </div>
         </div>

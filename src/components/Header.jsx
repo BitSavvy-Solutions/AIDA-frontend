@@ -116,6 +116,7 @@ const Header = () => {
 
     const doLogout = () => {
         logout();
+        window.webkit?.messageHandlers?.aida?.postMessage({ action: 'signOut' });
     };
 
     const handleLogout = () => {
@@ -157,13 +158,13 @@ const Header = () => {
                                                 <span className={`text-sm font-bold mr-2 ${getBalanceColor(balance)}`}>
                                                     ${typeof balance === 'number' ? balance.toFixed(2) : '0.00'}
                                                 </span>
-                                                <button
+                                                {!window.webkit?.messageHandlers?.aida && <button
                                                     onClick={() => setIsModalOpen(true)}
                                                     className="bg-aida-pink hover:bg-pink-600 text-white rounded-full p-1 transition-colors"
                                                     title="Add Credits"
                                                 >
                                                     <FiPlus size={14} />
-                                                </button>
+                                                </button>}
                                             </div>
 
                                             <div className="hidden sm:flex">

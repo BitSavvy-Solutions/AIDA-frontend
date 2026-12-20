@@ -169,12 +169,12 @@ export default function Account() {
                             <div className={`text-4xl font-bold mb-6 ${profile?.balance < 0 ? 'text-red-500' : 'text-aida-dark'}`}>
                                 {!profile ? "..." : formatBalance(profile.balance)}
                             </div>
-                            <button 
+                            {!window.webkit?.messageHandlers?.aida && <button
                                 onClick={() => setIsModalOpen(true)}
                                 className="w-full bg-pink-600 hover:bg-pink-700 text-white font-medium py-2.5 rounded-lg transition-colors"
                             >
                                 Add Credits
-                            </button>
+                            </button>}
                         </div>
                         <StorageMeter />
                     </div>
