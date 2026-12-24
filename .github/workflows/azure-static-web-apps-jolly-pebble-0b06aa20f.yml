@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  id-token: write
 
 concurrency:
   group: aida-frontend-beta
@@ -37,10 +38,19 @@ jobs:
       - name: Copy Azure routing configuration
         run: cp staticwebapp.config.json dist/
 
+      - name: Get GitHub identity token
+        uses: actions/github-script@v9
+        id: idtoken
+        with:
+          script: |
+            return await core.getIDToken()
+          result-encoding: string
+
       - name: Deploy to Azure Beta
         uses: Azure/static-web-apps-deploy@v1
         with:
           azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN_JOLLY_PEBBLE_0B06AA20F }}
+          github_id_token: ${{ steps.idtoken.outputs.result }}
           action: upload
           app_location: dist
           api_location: ''
